@@ -21,7 +21,7 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="font-sans antialiased text-gray-900 dark:text-gray-100 bg-slate-50 dark:bg-slate-950">
+<body class="font-sans antialiased text-slate-800 bg-slate-50">
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous">
     </script>
@@ -31,8 +31,7 @@
         @include('layouts.navigation')
 
         @if (isset($header))
-            <header
-                class="bg-white dark:bg-gray-800 shadow-sm z-10 border-b border-slate-100 dark:border-slate-700/50 flex-shrink-0">
+            <header class="bg-white shadow-sm z-10 border-b border-purple-100 flex-shrink-0">
                 <div class="max-w-7xl mx-auto py-5 px-4 sm:px-6 lg:px-8">
                     {{ $header }}
                 </div>
@@ -41,41 +40,45 @@
 
         <div class="flex flex-1 overflow-hidden items-stretch">
 
-            <aside class="w-64 bg-emerald-900 text-zinc-300 border-r border-zinc-800 p-4 flex-shrink-0 overflow-y-auto">
+            <aside class="w-64 bg-white border-r border-purple-100 p-4 flex-shrink-0 overflow-y-auto">
                 <nav class="space-y-1.5">
 
                     @auth
                         @if (auth()->user()->role_id == 1)
                             <a href="{{ route('users.index') }}"
-                                class="flex items-center gap-3 px-4 py-3 rounded-xl text-zinc-400 hover:bg-zinc-800 hover:text-white transition-all duration-200 font-medium {{ request()->routeIs('users.index') ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/20' : '' }}">
-                                <i class="fas fa-users text-base w-5 text-center"></i>
+                                class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 font-semibold text-sm {{ request()->routeIs('users.index') || request()->routeIs('dashboard') ? 'bg-purple-50 text-purple-700 shadow-sm' : 'text-slate-500 hover:bg-purple-50/50 hover:text-purple-600' }}">
+                                <i
+                                    class="fas fa-users text-base w-5 text-center {{ request()->routeIs('users.index') || request()->routeIs('dashboard') ? 'text-purple-600' : 'text-slate-400' }}"></i>
                                 <span>User List</span>
                             </a>
                         @endif
                     @endauth
 
                     <a href="{{ route('teachers.index') }}"
-                        class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-900 hover:text-white transition-all duration-200 font-medium {{ request()->routeIs('teachers.index') ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/20' : '' }}">
-                        <i class="fas fa-chalkboard-teacher text-base w-5 text-center"></i>
+                        class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 font-medium text-sm {{ request()->routeIs('teachers.index') ? 'bg-purple-50 text-purple-700 shadow-sm' : 'text-slate-500 hover:bg-purple-50/50 hover:text-purple-600' }}">
+                        <i
+                            class="fas fa-chalkboard-teacher text-base w-5 text-center {{ request()->routeIs('teachers.index') ? 'text-purple-600' : 'text-slate-400' }}"></i>
                         <span>Teacher List</span>
                     </a>
 
                     <a href="{{ route('courses.index') }}"
-                        class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-900 hover:text-white transition-all duration-200 font-medium {{ request()->routeIs('courses.index') ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/20' : '' }}">
-                        <i class="fas fa-book text-base w-5 text-center"></i>
+                        class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 font-medium text-sm {{ request()->routeIs('courses.index') ? 'bg-purple-50 text-purple-700 shadow-sm' : 'text-slate-500 hover:bg-purple-50/50 hover:text-purple-600' }}">
+                        <i
+                            class="fas fa-book text-base w-5 text-center {{ request()->routeIs('courses.index') ? 'text-purple-600' : 'text-slate-400' }}"></i>
                         <span>Course List</span>
                     </a>
 
                     <a href="{{ route('students.index') }}"
-                        class="flex items-center gap-3 px-4 py-3 rounded-xl text-slate-400 hover:bg-slate-900 hover:text-white transition-all duration-200 font-medium {{ request()->routeIs('students.index') ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/20' : '' }}">
-                        <i class="fas fa-user-graduate text-base w-5 text-center"></i>
+                        class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200 font-medium text-sm {{ request()->routeIs('students.index') ? 'bg-purple-50 text-purple-700 shadow-sm' : 'text-slate-500 hover:bg-purple-50/50 hover:text-purple-600' }}">
+                        <i
+                            class="fas fa-user-graduate text-base w-5 text-center {{ request()->routeIs('students.index') ? 'text-purple-600' : 'text-slate-400' }}"></i>
                         <span>Student List</span>
                     </a>
 
                 </nav>
             </aside>
 
-            <main class="flex-1 p-8 bg-slate-50 dark:bg-slate-950 overflow-y-auto">
+            <main class="flex-1 p-8 overflow-y-auto bg-purple-50/20">
                 @yield('content')
                 {{ $slot ?? '' }}
             </main>
