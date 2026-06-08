@@ -15,8 +15,9 @@ return new class extends Migration
             $table->id();
             $table->foreignId('teacher_id')->constrained()->onDelete('cascade');
             $table->string('course_name');
-            $table->string('cover_photo')->nullable();
             $table->text('description')->nullable();
+            $table->json('cover_photo')->nullable();
+            $table->json('file')->nullable();
             $table->timestamps();
         });
     }

@@ -41,17 +41,14 @@
                         </div>
                     </div>
 
-                    <div class="mb-3">
-                        <label class="form-label fw-semibold">Cover Photo</label>
-
-                        @if ($course->cover_photo)
-                            <div class="mb-2">
-                                <img src="{{ asset('images/courses/' . $course->cover_photo) }}" height="60"
-                                    class="rounded">
-                            </div>
-                        @endif
-
-                        <input type="file" name="cover_photo" class="form-control">
+                    <div class="space-y-1.5">
+                        <label for="cover_photo" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Cover
+                            Photo</label>
+                        <input type="file" name="cover_photo" id="cover_photo" accept="image/*"
+                            class="w-full text-sm text-slate-500 dark:text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 dark:file:bg-slate-800 dark:file:text-slate-200 transition-all">
+                        @error('cover_photo')
+                            <p class="text-xs text-rose-500 mt-1 font-medium">⚠️ {{ $message }}</p>
+                        @enderror
                     </div>
 
                     <div class="space-y-2">
@@ -64,6 +61,18 @@
                                 value="{{ old('description', $course->description) }}"
                                 placeholder="Enter course description">
                         </div>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <label for="file" class="block text-sm font-medium text-slate-700 dark:text-slate-300">Course
+                            Attached Files</label>
+
+                        <input type="file" name="file[]" id="file" multiple
+                            class="w-full text-sm text-slate-500 dark:text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 dark:file:bg-slate-800 dark:file:text-slate-200 transition-all">
+
+                        @error('file')
+                            <p class="text-xs text-rose-500 mt-1 font-medium">⚠️ {{ $message }}</p>
+                        @enderror
                     </div>
 
                     <hr class="border-gray-200 dark:border-gray-700/60 my-6">

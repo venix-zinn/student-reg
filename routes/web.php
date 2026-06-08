@@ -51,4 +51,6 @@ Route::get('/users/{user}', [UserController::class, 'edit'])->name('users.edit')
 Route::put('/users/{user}', [UserController::class, 'update'])->name('users.update')->middleware('auth');
 Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('users.destroy')->middleware('auth');
 
+Route::get('/courses/view-file/{filename}', [CourseController::class, 'viewFile'])->name('courses.view-file');
+
 require __DIR__.'/auth.php';

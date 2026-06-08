@@ -11,9 +11,15 @@ class Course extends Model
 
     protected $fillable = [
         'course_name',
+        'cover_photo',
         'description',
         'teacher_id',
-        'cover_photo',
+        'file',
+    ];
+
+    protected $casts = [
+        'cover_photo' => 'array',
+        'file' => 'array',
     ];
 
     public function teacher()
@@ -24,5 +30,10 @@ class Course extends Model
     public function students()
     {
         return $this->belongsToMany(Student::class, 'course_student');
+    }
+
+    public function files()
+    {
+        return $this->hasMany(File::class, 'course_id', 'id');
     }
 }
