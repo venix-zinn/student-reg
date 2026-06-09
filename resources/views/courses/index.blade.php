@@ -147,56 +147,67 @@
                                                     @php
                                                         // ဖိုင်ရဲ့ Extension ကို စစ်ဆေးပါတယ် (ဥပမာ - pdf, docx, xlsx)
                                                         $ext = strtolower(pathinfo($singleFile, PATHINFO_EXTENSION));
+                                                        // 💡 ရှေ့က နံပါတ်နဲ့ မြေအောက်မျဉ်းကို ဖြတ်ပြီး မူရင်းနာမည်ကိုပဲ ယူထားပါတယ်
+                                                        $cleanFileName = \Illuminate\Support\Str::after(
+                                                            $singleFile,
+                                                            '_',
+                                                        );
                                                     @endphp
 
                                                     <a href="{{ route('courses.view-file', ['filename' => $singleFile]) }}"
                                                         target="_blank"
                                                         class="inline-flex items-center gap-2 text-xs font-semibold hover:underline truncate group"
-                                                        title="{{ $singleFile }}">
+                                                        title="{{ $cleanFileName }}"> {{-- 💡 Tooltip မှာလည်း နာမည်အမှန်ပဲ ပြမယ် --}}
 
-                                                        {{-- 💡 ဒီနေရာမှာ ဖိုင်အမျိုးအစားအလိုက် သက်ဆိုင်ရာ အိုင်ကွန်ပုံစံနဲ့ အရောင်ကို ခွဲခြားပြသပေးတာဖြစ်ပါတယ် --}}
+                                                        {{-- ဖိုင်အမျိုးအစားအလိုက် သက်ဆိုင်ရာ အိုင်ကွန်ပုံစံနဲ့ အရောင်ကို ခွဲခြားပြသပေးတာဖြစ်ပါတယ် --}}
                                                         @if ($ext === 'pdf')
                                                             <span
                                                                 class="flex items-center justify-center w-6 h-6 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 rounded-lg text-rose-600 dark:text-rose-400 shrink-0">
                                                                 <i class="fas fa-file-pdf text-sm"></i>
                                                             </span>
                                                             <span
-                                                                class="text-rose-700 dark:text-rose-400 truncate">{{ Str::limit($singleFile, 15) }}</span>
+                                                                class="text-rose-700 dark:text-rose-400 truncate">{{ Str::limit($cleanFileName, 15) }}</span>
+                                                            {{-- 👈 $cleanFileName ပြောင်းထားတယ် --}}
                                                         @elseif (in_array($ext, ['doc', 'docx']))
                                                             <span
                                                                 class="flex items-center justify-center w-6 h-6 bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800 rounded-lg text-blue-600 dark:text-blue-400 shrink-0">
                                                                 <i class="fas fa-file-word text-sm"></i>
                                                             </span>
                                                             <span
-                                                                class="text-blue-700 dark:text-blue-400 truncate">{{ Str::limit($singleFile, 15) }}</span>
+                                                                class="text-blue-700 dark:text-blue-400 truncate">{{ Str::limit($cleanFileName, 15) }}</span>
+                                                            {{-- 👈 $cleanFileName ပြောင်းထားတယ် --}}
                                                         @elseif (in_array($ext, ['xls', 'xlsx']))
                                                             <span
                                                                 class="flex items-center justify-center w-6 h-6 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 rounded-lg text-emerald-600 dark:text-emerald-400 shrink-0">
                                                                 <i class="fas fa-file-excel text-sm"></i>
                                                             </span>
                                                             <span
-                                                                class="text-emerald-700 dark:text-emerald-400 truncate">{{ Str::limit($singleFile, 15) }}</span>
+                                                                class="text-emerald-700 dark:text-emerald-400 truncate">{{ Str::limit($cleanFileName, 15) }}</span>
+                                                            {{-- 👈 $cleanFileName ပြောင်းထားတယ် --}}
                                                         @elseif (in_array($ext, ['ppt', 'pptx']))
                                                             <span
                                                                 class="flex items-center justify-center w-6 h-6 bg-orange-50 dark:bg-orange-950/40 border border-orange-200 dark:border-orange-800 rounded-lg text-orange-600 dark:text-orange-400 shrink-0">
                                                                 <i class="fas fa-file-powerpoint text-sm"></i>
                                                             </span>
                                                             <span
-                                                                class="text-orange-700 dark:text-orange-400 truncate">{{ Str::limit($singleFile, 15) }}</span>
+                                                                class="text-orange-700 dark:text-orange-400 truncate">{{ Str::limit($cleanFileName, 15) }}</span>
+                                                            {{-- 👈 $cleanFileName ပြောင်းထားတယ် --}}
                                                         @elseif (in_array($ext, ['jpg', 'jpeg', 'png', 'gif', 'webp']))
                                                             <span
                                                                 class="flex items-center justify-center w-6 h-6 bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 rounded-lg text-indigo-600 dark:text-indigo-400 shrink-0">
                                                                 <i class="fas fa-file-image text-sm"></i>
                                                             </span>
                                                             <span
-                                                                class="text-indigo-700 dark:text-indigo-400 truncate">{{ Str::limit($singleFile, 15) }}</span>
+                                                                class="text-indigo-700 dark:text-indigo-400 truncate">{{ Str::limit($cleanFileName, 15) }}</span>
+                                                            {{-- 👈 $cleanFileName ပြောင်းထားတယ် --}}
                                                         @elseif (in_array($ext, ['zip', 'rar']))
                                                             <span
                                                                 class="flex items-center justify-center w-6 h-6 bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 rounded-lg text-amber-600 dark:text-amber-400 shrink-0">
                                                                 <i class="fas fa-file-zipper text-sm"></i>
                                                             </span>
                                                             <span
-                                                                class="text-amber-700 dark:text-amber-400 truncate">{{ Str::limit($singleFile, 15) }}</span>
+                                                                class="text-amber-700 dark:text-amber-400 truncate">{{ Str::limit($cleanFileName, 15) }}</span>
+                                                            {{-- 👈 $cleanFileName ပြောင်းထားတယ် --}}
                                                         @else
                                                             {{-- ဖိုင်အမျိုးအစား မသိရင် ပြမယ့် ပုံစံမူလ --}}
                                                             <span
@@ -204,7 +215,8 @@
                                                                 <i class="fas fa-file text-sm"></i>
                                                             </span>
                                                             <span
-                                                                class="text-slate-700 dark:text-slate-300 truncate">{{ Str::limit($singleFile, 15) }}</span>
+                                                                class="text-slate-700 dark:text-slate-300 truncate">{{ Str::limit($cleanFileName, 15) }}</span>
+                                                            {{-- 👈 $cleanFileName ပြောင်းထားတယ် --}}
                                                         @endif
 
                                                     </a>

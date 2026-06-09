@@ -16,4 +16,10 @@ class File extends Model
         'extension',
         'file_size',
     ];
+
+    public function course()
+    {
+        return $this->belongsTo(Course::class, 'cover_photo', 'file');
+
+    }
 }
