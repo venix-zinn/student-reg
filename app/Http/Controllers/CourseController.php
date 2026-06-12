@@ -68,7 +68,6 @@ class CourseController extends Controller
             }
         }
 
-        // ၁။ Course ကို အရင်ဆုံး Variable ထဲသိမ်းပြီး Create လုပ်မယ် (ဒါမှ Course ID ရမှာပါ)
         $course = Course::create([
             'teacher_id' => $request->teacher_id,
             'course_name' => $request->course_name,
@@ -77,7 +76,6 @@ class CourseController extends Controller
             'file' => json_encode($fileData),
         ]);
 
-        // ၂။ Cover Photo ရှိခဲ့ရင် File Table ထဲကို သွားသိမ်းပေးမယ်
         if ($coverPhotoName) {
             File::create([
                 'course_id' => $course->id,
@@ -87,7 +85,6 @@ class CourseController extends Controller
             ]);
         }
 
-        // ၃။ တခြား File တွေ ရှိခဲ့ရင် File Table ထဲမှာ တစ်ခုချင်းစီ Loop ပတ်ပြီး သွားသိမ်းမယ်
         if (! empty($fileData)) {
             foreach ($fileData as $fileName) {
                 File::create([
@@ -126,33 +123,26 @@ class CourseController extends Controller
             'description' => $request->description,
         ];
 
-        // 📸 ကာဗာပုံအသစ် တင်ခဲ့ရင်...
         if ($request->hasFile('cover_photo')) {
 
-            // ၁။ ပုံဟောင်းရဲ့ နာမည်အစစ်ကို ရှာမယ်
             $oldCover = json_decode($course->cover_photo, true) ?: $course->cover_photo;
 
             if ($oldCover) {
-                // ၂။ Server (public_path) ထဲက ပုံဟောင်းကို ဖျက်မယ်
                 if (file_exists(public_path('images/courses/'.$oldCover))) {
                     @unlink(public_path('images/courses/'.$oldCover));
                 }
 
-                // 💡 ၃။ (အရေးကြီးဆုံးအချက်) files table ထဲက ပုံဟောင်းရဲ့ Row ကို အရင်သွားဖျက်မယ်
                 File::where('course_id', $course->id)
                     ->where('file_name', $oldCover)
                     ->delete();
             }
 
-            // ၄။ ပုံအသစ်ကို Upload တင်မယ်
             $file = $request->file('cover_photo');
             $filename = time().'_'.$file->getClientOriginalName();
             $file->move(public_path('images/courses'), $filename);
 
-            // ၅။ Database (courses table) အတွက် JSON Format ပြောင်းမယ်
             $data['cover_photo'] = $filename;
 
-            // ၆။ files table ထဲမှာ ပုံအသစ်အတွက် Row အသစ် သွားဆောက်မယ်
             File::create([
                 'course_id' => $course->id,
                 'file_path' => 'images/courses/'.$filename,
@@ -160,9 +150,6 @@ class CourseController extends Controller
                 'extension' => pathinfo($filename, PATHINFO_EXTENSION), // 👈 extension ပါ တစ်ခါတည်းထည့်မယ်
             ]);
         }
-        // 💡 ပုံအသစ်မတင်ရင် Else ထဲဝင်ပြီး ဘာမှမလုပ်တဲ့အတွက် ပုံဟောင်းအတိုင်းပဲ ကျန်ခဲ့ပါလိမ့်မယ်။
-
-        // 📂 Multiple Attached Files အပိုင်း
         $attachedFiles = json_decode($course->file, true) ?? [];
 
         if ($request->hasFile('file')) {
@@ -185,7 +172,6 @@ class CourseController extends Controller
 
         $data['file'] = json_encode($attachedFiles);
 
-        // Course ကို Update လုပ်မယ်
         $course->update($data);
 
         return redirect()->route('courses.index')->with('success', 'Course updated successfully.');
@@ -193,7 +179,6 @@ class CourseController extends Controller
 
     public function destroy(Course $course)
     {
-        // 💡 ဖျက်တဲ့အခါမှာလည်း JSON string ကို အရင် decode လုပ်ပါတယ်
         $oldCover = json_decode($course->cover_photo, true) ?: $course->cover_photo;
         if ($oldCover && file_exists(public_path('images/courses/'.$oldCover))) {
             @unlink(public_path('images/courses/'.$oldCover));
@@ -232,24 +217,18 @@ class CourseController extends Controller
 
     public function deleteFile(Course $course, $filename)
     {
-        // ၁။ Courses table ရဲ့ file ကော်လံထဲက JSON ကို Array ပြောင်းမယ်
         $files = json_decode($course->file, true) ?? [];
 
-        // ၂။ ဖျက်ချင်တဲ့ ဖိုင်နာမည် ပါဝင်နေသလား ရှာမယ်
         if (($key = array_search($filename, $files)) !== false) {
 
-            // ကွန်ပျူတာ (Server) ထဲက ဖိုင်အစစ်ကို အရင်ဖျက်မယ်
             if (file_exists(public_path('files/'.$filename))) {
                 @unlink(public_path('files/'.$filename));
             }
 
-            // Array ထဲကနေ ဖိုင်နာမည်ကို ဖယ်ထုတ်မယ်
             unset($files[$key]);
 
-            // JSON ပြန်ပြောင်းပြီး Database (courses table) မှာ Update ပြန်လုပ်မယ်
             $course->update(['file' => json_encode(array_values($files))]);
 
-            // ၃။ files table (သီးသန့် table) ထဲက row ကိုပါ သွားဖျက်မယ်
             FileModel::where('course_id', $course->id)
                 ->where('file_name', $filename)
                 ->delete();

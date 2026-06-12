@@ -5,7 +5,6 @@
             <div
                 class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 @if (auth()->user()?->role_id == 1) lg:grid-cols-4 @endif gap-6">
 
-                {{-- Total Users Card (Visible only to Admin) --}}
                 @auth
                     @if (auth()->user()->role_id == 1)
                         <div
@@ -34,7 +33,6 @@
                     @endif
                 @endauth
 
-                {{-- Total Teachers Card --}}
                 <div
                     class="group relative bg-white rounded-2xl border border-purple-100 p-6 shadow-[0_2px_8px_-3px_rgba(0,0,0,0.05)] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-purple-500/10 hover:border-purple-500/30">
                     <div class="flex items-start justify-between">
@@ -58,7 +56,6 @@
                     </div>
                 </div>
 
-                {{-- Total Courses Card --}}
                 <div
                     class="group relative bg-white rounded-2xl border border-purple-100 p-6 shadow-[0_2px_8px_-3px_rgba(0,0,0,0.05)] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-amber-500/10 hover:border-amber-500/30">
                     <div class="flex items-start justify-between">
@@ -83,7 +80,6 @@
                     </div>
                 </div>
 
-                {{-- Total Students Card --}}
                 <div
                     class="group relative bg-white rounded-2xl border border-purple-100 p-6 shadow-[0_2px_8px_-3px_rgba(0,0,0,0.05)] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-emerald-500/10 hover:border-emerald-500/30">
                     <div class="flex items-start justify-between">

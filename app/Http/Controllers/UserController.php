@@ -11,19 +11,15 @@ use Illuminate\Support\Facades\Hash;
 
 class UserController extends Controller
 {
-    public function index(Request $request) // 💡 $request parameter ကို ထည့်ပေးရပါမယ်
+    public function index(Request $request)
     {
-        // Query Builder ကို အရင်တည်ဆောက်မယ်
         $query = User::with('role');
 
-        // နာမည်ကို အပြည့်အစုံမဟုတ်ဘဲ တစ်စိတ်တစ်ပိုင်းရိုက်လည်း ရှာပေးမယ့်အပိုင်း
         if ($request->has('search') && ! empty($request->search)) {
             $searchTerm = $request->search;
             $query->where('name', 'LIKE', '%'.$searchTerm.'%');
         }
 
-        // 💡 နောက်ဆုံးရလာတဲ့ Query ကိုမှ paginate(4) လုပ်မယ်
-        // appends(request()->query()) ထည့်ပေးခြင်းဖြင့် Page 2, 3 ကိုနှိပ်ရင် ရှာထားတဲ့စာသား ပျောက်မသွားတော့ပါဘူး
         $users = $query->paginate(4)->appends($request->query());
 
         return view('users.index', compact('users'));
@@ -44,7 +40,7 @@ class UserController extends Controller
             'name' => $validated['name'],
             'email' => $validated['email'],
             'role_id' => $validated['role_id'],
-            'password' => Hash::make('123456'), // default password
+            'password' => Hash::make('123456'),
         ]);
 
         return redirect()->route('users.index')
@@ -60,22 +56,18 @@ class UserController extends Controller
 
     public function update(UserUpdateRequest $request, User $user)
     {
-        // Form Request ထဲကနေ အောင်မြင်ပြီးသား ဒေတာတွေကို လှမ်းယူမယ်
         $validated = $request->validated();
 
-        // ပြောင်းလဲမယ့် ဒေတာများကို အရင်စုစည်းမယ်
         $updateData = [
             'name' => $validated['name'],
             'email' => $validated['email'],
             'role_id' => $validated['role_id'],
         ];
 
-        // 💡 အကယ်၍ User က Form ထဲမှာ Password အသစ် ရိုက်ထည့်ခဲ့ရင် စကားဝှက်ကိုပါ Hash လုပ်ပြီး ထည့်ပေးမယ်
         if (! empty($validated['password'])) {
             $updateData['password'] = Hash::make($validated['password']);
         }
 
-        // ဒေတာဘေ့စ်ထဲသို့ Update လုပ်ခြင်း
         $user->update($updateData);
 
         return redirect()->route('users.index')
