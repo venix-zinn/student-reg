@@ -1,5 +1,5 @@
 <x-guest-layout>
-    <form method="POST" action="{{ route('register') }}" class="bg-red-100">
+    <form method="POST" action="{{ route('register') }}">
         @csrf
 
         <!-- Name -->
@@ -12,7 +12,7 @@
 
         <!-- Role -->
         <div class="mt-4">
-            <label for="role_id" class="block font-medium text-sm text-gray-700">Role</label>
+            <x-input-label for="role" :value="__('Role')" />
             <select name="role_id" id="role_id">
                 <option value="">--Select Role--</option>
                 <option value="1">Super Admin</option>

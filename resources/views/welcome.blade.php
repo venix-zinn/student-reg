@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Welcome to Our Website</title>
+    <title>Student Registration</title>
 
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700&display=swap" rel="stylesheet" />
@@ -26,9 +26,6 @@
             </div>
 
             <div class="flex items-center gap-6 text-white font-medium pr-4 sm:pr-8">
-                <a href="#" class="hover:text-gray-300 transition-colors hidden md:inline">Home</a>
-                <a href="#" class="hover:text-gray-300 transition-colors hidden md:inline">About</a>
-                <a href="#" class="hover:text-gray-300 transition-colors hidden md:inline">Services</a>
 
                 @if (Route::has('login'))
                     <div class="flex items-center gap-4 border-l border-white/20 pl-4">
@@ -57,10 +54,6 @@
             <h3 class="text-xl sm:text-xl md:text-3xl font-bold text-white tracking-tight mb-4 uppercase">
                 Welcome to our website
             </h3>
-
-            <p class="text-base sm:text-lg md:text-xl text-gray-200 font-light max-w-2xl mb-8">
-                Discover amazing experience and create lasting memories
-            </p>
 
             <a href="{{ route('login') }}"
                 class="bg-[#ff4d4d] hover:bg-[#e64040] text-white font-semibold tracking-wide px-8 py-3.5 rounded-md text-sm sm:text-base shadow-lg transition-all transform hover:scale-105 duration-200">

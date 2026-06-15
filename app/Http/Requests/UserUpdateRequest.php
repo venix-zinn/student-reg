@@ -3,7 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule; // 💡 ဒီကောင်က class ရဲ့ အပေါ်မှာ ရှိနေရပါမယ်
+use Illuminate\Validation\Rule;
 
 class UserUpdateRequest extends FormRequest
 {
@@ -20,7 +20,6 @@ class UserUpdateRequest extends FormRequest
      */
     public function rules(): array
     {
-        // URL ကနေ ပြင်မယ့် user id ကို လှမ်းယူတာပါ (/users/7 ဆိုရင် id = 7 ကို ရမယ်)
         $userId = $this->route('user') ? $this->route('user')->id : $this->segment(2);
 
         return [
@@ -31,7 +30,7 @@ class UserUpdateRequest extends FormRequest
                 'string',
                 'email',
                 'max:255',
-                Rule::unique('users')->ignore($userId), // 💡 ဒီနေရာမှာ Rule ကို သုံးနိုင်ပါပြီ
+                Rule::unique('users')->ignore($userId),
             ],
             'password' => 'nullable|string|min:6',
         ];

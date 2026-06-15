@@ -2,7 +2,6 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -13,7 +12,6 @@ class TeacherUpdateRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        // ⚠️ ဒီနေရာမှာ false ဖြစ်နေရင် true ပြောင်းပေးဖို့ မမေ့ပါနဲ့ဗျာ
         return true;
     }
 
@@ -24,21 +22,29 @@ class TeacherUpdateRequest extends FormRequest
      */
     public function rules(): array
     {
-        // Route ထဲကနေ လက်ရှိပြင်မယ့် teacher ID ကို လှမ်းယူခြင်း
         $teacherId = $this->route('teacher') ? $this->route('teacher')->id : null;
 
         return [
             'name' => 'required|string|max:255',
 
-            // 💡 အဓိက အသက်အပိုင်း - Update လုပ်တဲ့အခါ လက်ရှိဆရာ့ရဲ့ အီးမေးလ်အဟောင်းကို ထပ်နေတယ်လို့ မသတ်မှတ်အောင် Ignore လုပ်ခိုင်းတာပါ
             'email' => [
                 'required',
                 'email',
                 'max:255',
                 Rule::unique('teachers', 'email')->ignore($teacherId),
+                Rule::unique('students', 'email'),
             ],
 
-            'phone' => 'required|string|max:20',
+            'phone' => [
+                'required',
+                // 'string',
+                // 'min:7',
+                // 'max:11',
+                Rule::unique('teachers', 'phone')->ignore($teacherId),
+                Rule::unique('students', 'phone'),
+                'regex:/^09\d{5,9}$/',
+            ],
+
             'department' => 'required|string|max:255',
         ];
     }
